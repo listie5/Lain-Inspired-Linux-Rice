@@ -30,7 +30,8 @@ My Hyprland inspired by *Serial Experiments Lain*.
 | --- | --- |
 | `Super + T` | Open Kitty |
 | `Super + R` | Open Rofi |
-| `Super + E` | Open Yazi |
+| `Super + Shift + E` | Open Dolphin |
+| `Super + E` | Open Yazi (Legacy file manager) |
 | `Super + V` | Clipboard history |
 | `Super + Q` | Close window |
 | `Super + L` | Lock screen |
