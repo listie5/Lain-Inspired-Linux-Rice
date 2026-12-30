@@ -1,0 +1,5 @@
+/* Dark menu; focused and hovered options reveal the blurred wallpaper. */
+@import "../waybar/matugen-colors.css";
+@define-color main-bg alpha(@surface_container, 0.74);
+@define-color wb-act-bg rgba(0, 0, 0, 0.20);
+@define-color wb-hvr-bg rgba(0, 0, 0, 0.20);

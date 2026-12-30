@@ -1,0 +1,9 @@
+* {
+    background:     #000000C8;
+    background-alt: {{colors.surface_container.default.hex}}FF;
+    border:         #{{colors.primary.default.hex_stripped}};
+    selected:       #{{colors.tertiary.default.hex_stripped}};
+    active:         #{{colors.primary.default.hex_stripped}};
+    selection-background: #{{colors.primary.default.hex_stripped}}40;
+    urgent:         {{colors.error.default.hex}};
+}

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+clear
+
+PINK='\033[38;2;231;111;139m'
+BEIGE='\033[38;2;224;178;165m'
+RESET='\033[0m'
+
+TMP_ART="$(mktemp)"
+TMP_INFO="$(mktemp)"
+
+jp2a \
+    --width=50 \
+    --colors \
+    "$HOME/.config/lain/fetch_image.png" > "$TMP_ART"
+
+{
+    printf "${PINK}${USER}@Lain${RESET}\n"
+    printf "${BEIGE}------------------------------${RESET}\n"
+
+    printf "${PINK}OS${RESET}          Copland OS Enterprise\n"
+    printf "${PINK}Host${RESET}        NAVI\n"
+    printf "${PINK}Kernel${RESET}      %s\n" "$(uname -r)"
+    printf "${PINK}Packages${RESET}    %s (pacman)\n" "$(pacman -Qq | wc -l)"
+    printf "${PINK}Shell${RESET}       %s\n" "$(basename "$SHELL")"
+    printf "${PINK}DE${RESET}          Hyprland\n"
+    printf "${PINK}WM${RESET}          Hyprland\n"
+    printf "${PINK}CPU${RESET}         %s\n" "$(lscpu | awk -F: '/Model name/ {gsub(/^ +/,"",$2); print $2; exit}')"
+    printf "${PINK}GPU${RESET}         %s\n" "$(lspci | awk -F': ' '/VGA|Display/ {print $2; exit}')"
+    printf "${PINK}Disk${RESET}        %s\n" "$(df -h / | awk 'NR==2 {print $3 " / " $2 " (" $5 ")"}')"
+    printf "${PINK}Uptime${RESET}      %s\n" "$(uptime -p | sed 's/^up //')"
+
+    echo
+    printf "${BEIGE}[ WIRED // PRESENT DAY ]${RESET}\n"
+} > "$TMP_INFO"
+
+paste \
+    <(sed 's/$/    /' "$TMP_ART") \
+    "$TMP_INFO"
+
+rm -f "$TMP_ART" "$TMP_INFO"

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk+" version="3.20"/>
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="layout-us">
+        <property name="visible">True</property>
+        <property name="label">English (US)</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="layout-cz">
+        <property name="visible">True</property>
+        <property name="label">Czech (CZ)</property>
+      </object>
+    </child>
+  </object>
+</interface>

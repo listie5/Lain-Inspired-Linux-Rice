@@ -1,0 +1,11 @@
+configuration {
+    modi: "drun";
+    display-drun: "Apps";
+    sidebar-mode: false;
+    show-icons: true;
+    icon-theme: "Sweet";
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    disable-history: false;
+}
+@theme "~/.config/rofi/theme.rasi"

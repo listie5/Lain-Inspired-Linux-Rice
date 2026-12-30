@@ -1,0 +1,12 @@
+[Unit]
+Description=Interactive hover calendar for Waybar
+PartOf=waybar.service
+After=waybar.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.config/waybar/scripts/calendar-widget/main.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=waybar.service

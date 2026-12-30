@@ -1,0 +1,18 @@
+/* Edit this file to iterate on the Lain overlay. */
+* {
+    /* Match Kitty: black background at 40% opacity, blurred by Hyprland. */
+    launcher-background: #00000066;
+    /* Translucent black overlays darken the glass behind the search field. */
+    header-background: #00000059;
+    launcher-width: env(ROFI_LAIN_WIDTH, 53.3333%);
+    launcher-height: env(ROFI_LAIN_HEIGHT, 50.8333%);
+    /* Original PNG aspect ratio: 1106 / 1299. */
+    chibi-image: url("../lain/Lain-chibi-bair-nobg.png", both);
+    chibi-width: 307px;
+    /* First padding value gives the empty image box its height. */
+    chibi-height: 360px 0px 0px 0px;
+    /* Layer height = image height + top/bottom insets (360 + 12 - 12). */
+    chibi-overlap: -360px;
+    /* Paired insets shift the image without changing list geometry. */
+    chibi-insets: 12px -16px -12px 16px;
+}

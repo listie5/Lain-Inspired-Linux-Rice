@@ -1,0 +1,6 @@
+/* Matugen palette. Accent matches Hyprland's active border. */
+@define-color wlogout_accent #{{colors.primary.default.hex_stripped}};
+@define-color wlogout_surface {{colors.surface.default.hex}};
+@define-color wlogout_button {{colors.surface_container.default.hex}};
+@define-color wlogout_hover {{colors.surface_container_high.default.hex}};
+@define-color wlogout_text {{colors.on_surface.default.hex}};

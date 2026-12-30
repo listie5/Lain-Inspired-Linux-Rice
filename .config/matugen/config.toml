@@ -1,0 +1,40 @@
+[config.wallpaper]
+command = "hyprctl"
+arguments = ["hyprpaper", "reload"]
+set = false
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland-colors.conf'
+output_path = '~/.config/hypr/matugen-colors.conf'
+post_hook = 'hyprctl reload'
+
+[templates.waybar]
+input_path = '~/.config/matugen/templates/waybar-colors.css'
+output_path = '~/.config/waybar/matugen-colors.css'
+post_hook = 'pkill -SIGUSR2 waybar'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/matugen-colors.conf'
+post_hook = 'sh ~/.config/kitty/reload-colors.sh'
+
+[templates.fish]
+input_path = '~/.config/matugen/templates/fish-colors.fish'
+output_path = '~/.config/fish/matugen-colors.fish'
+
+[templates.fastfetch]
+input_path = '~/.config/matugen/templates/lain-dashboard.jsonc'
+output_path = '~/.config/fastfetch/lain-dashboard.jsonc'
+
+[templates.rofi]
+input_path = '~/.config/matugen/templates/rofi-colors.rasi'
+output_path = '~/.config/rofi/colors.rasi'
+
+[templates.swaync]
+input_path = '~/.config/matugen/templates/swaync-colors.css'
+output_path = '~/.config/swaync/matugen-colors.css'
+post_hook = 'swaync-client --reload-css --skip-wait'
+
+[templates.hyprlock]
+input_path = '~/.config/matugen/templates/hyprlock-colors.conf'
+output_path = '~/.config/hypr/hyprlock-matugen-colors.conf'

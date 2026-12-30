@@ -1,0 +1,171 @@
+@import "matugen-colors.css";
+
+* {
+  font-family: "Space Mono", "FiraCode Nerd Font", "Noto Sans CJK TC", "Noto Sans CJK SC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Font Awesome 7 Free Solid", "Font Awesome 7 Free Regular", "Font Awesome 7 Brands Regular";
+  font-size: 13px;
+  min-height: 0;
+}
+
+#waybar {
+  /* Match Kitty: black background at 40% opacity, with shared Hyprland blur. */
+  background: rgba(0, 0, 0, 0.40);
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  color: @on_surface;
+  border-radius: 5px;
+}
+
+/* === modules-left === */
+#workspaces {
+  border-radius: 5px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+#workspaces button {
+  color: @primary;
+  border-radius: 5px;
+  padding: 0.4rem 8px;
+}
+
+#workspaces button.active {
+  background: rgba(255, 255, 255, 0.10);
+  color: @secondary;
+}
+
+#workspaces button:hover {
+  color: @on_surface;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+#custom-media,
+#clock,
+#custom-lock,
+#custom-notification,
+#pulseaudio,
+#tray {
+  background: rgba(255, 255, 255, 0.10);
+  padding: 0.5rem 1rem;
+  margin: 8px 0px;
+}
+
+#custom-media {
+  color: @primary;
+  border-radius: 5px;
+  margin-left: 1rem;
+}
+
+#custom-media.chromium { color: @primary; }
+#custom-media.firefox { color: @tertiary; }
+#custom-media.kdeconnect { color: @secondary; }
+#custom-media.Lollypop { color: @tertiary; }
+#custom-media.spotify { color: @secondary; }
+
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#temperature,
+#backlight,
+#language,
+#battery {
+  color: @on_surface_variant;
+  padding: 0.5rem 0.8rem;
+  margin: 8px 0px;
+  font-size: 12px;
+}
+
+/* === modules-center === */
+#window {
+  border-radius: 5px;
+  background-color: transparent;
+  font-weight: bold;
+}
+
+/* === modules-right === */
+#network.disabled,
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off,
+#pulseaudio.muted,
+#temperature.critical,
+#battery.critical:not(.charging) {
+  color: @error;
+}
+
+#bluetooth.connected {
+  color: @primary;
+}
+
+#battery {
+  margin-right: 0.8rem;
+}
+
+#battery.charging {
+  color: @primary;
+}
+
+#battery.warning:not(.charging) {
+  color: @tertiary;
+}
+
+#custom-notification {
+  color: @primary;
+}
+
+#clock {
+  color: @primary;
+  border-radius: 0 5px 5px 0;
+  margin-right: 1rem;
+}
+
+#pulseaudio {
+  margin-left: 1rem;
+  border-radius: 5px 0 0 5px;
+}
+
+#tray {
+  border-radius: 5px;
+}
+
+/* === Misc === */
+#custom-power {
+  margin-right: 1rem;
+  border-radius: 0 5px 5px 0;
+  color: @error;
+}
+
+/* Frosted tooltips match the bar without reducing text opacity. */
+tooltip {
+  background: rgba(18, 22, 24, 0.88);
+  border: 1px solid alpha(@outline, 0.35);
+  border-radius: 9px;
+}
+tooltip label { color: @on_surface; }
+
+/* Activity dots are adjacent to the network; absent while sensors are idle. */
+#custom-privacy-dots {
+  padding: 0 3px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+/* Lighter glass panels over the darker outer bar. */
+#tray,
+#pulseaudio,
+#custom-notification,
+#clock {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+/* Full-height original PNG before the workspace buttons. */
+#custom-lain {
+  background-image: url("../lain/coplandlogo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  min-width: 36px;
+  min-height: 42px;
+  padding: 0;
+  margin: 0 0 0 8px;
+}

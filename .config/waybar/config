@@ -1,0 +1,224 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 44,
+  "margin-top": 6,
+  "margin-left": 12,
+  "margin-right": 12,
+  "margin-bottom": 4,
+  "modules-left": [
+    "custom/lain",
+    "hyprland/workspaces",
+    "custom/media"
+  ],
+  "modules-center": [
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "network",
+    "custom/privacy-dots",
+    "bluetooth",
+    "group/performance",
+    "backlight",
+    "hyprland/language",
+    "battery",
+    "tray",
+    "pulseaudio",
+    "custom/notification",
+    "clock"
+  ],
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "sort-by-name": true,
+    "format": "{name}",
+    "on-click": "activate"
+  },
+  "cpu": {
+    "interval": 5,
+    "format": " {usage}%",
+    "max-length": 10
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {}%",
+    "max-length": 10,
+    "tooltip-format": "Memory:\t{percentage}% @ {used}GiB / {total}GiB\nSwap:\t{swapPercentage}% @ {swapUsed}GiB / {swapTotal}GiB"
+  },
+  "hyprland/window": {
+    "format": "{title}",
+    "separate-outputs": true,
+    "max-length": 35,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "Mozilla Firefox"
+    }
+  },
+  "network": {
+    "format": " {ifname}",
+    "format-wifi": " {essid}",
+    "format-ethernet": " Ethernet",
+    "format-disconnected": " Disconnected",
+    "tooltip-format": "{ifname}",
+    "tooltip-format-wifi": "{essid} ({frequency}G)\t{signalStrength}% {signaldBm}dBm\nIP:\t\t{ipaddr}/{cidr}\nGateway:\t{gwaddr}\nSubnet:\t\t{netmask}\nUpload:\t\t{bandwidthUpBytes}\nDownload:\t{bandwidthDownBytes}",
+    "tooltip-format-ethernet": "{ifname}\nIP:\t\t{ipaddr}/{cidr}\nGateway:\t{gwaddr}\nSubnet:\t\t{netmask}",
+    "tooltip-format-disconnected": "Disconnected",
+    "max-length": 60,
+    "family": "ipv4",
+    "interval": 1,
+    "format-alt": "{ipaddr} ↑ {bandwidthUpBytes} ↓ {bandwidthDownBytes}"
+  },
+  "bluetooth": {
+    "format": " Disconnected",
+    "format-connected": " {device_alias}",
+    "tooltip-format": "{controller_alias}:\t{controller_address}\nConnected:\t{num_connections}",
+    "tooltip-format-connected": "{controller_alias}:\t{controller_address}\nConnected:\t{num_connections}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}:\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}: \t{device_address}  {device_battery_percentage}%",
+    "on-click": "bash ~/.config/waybar/scripts/bluetooth-widget/panel.sh",
+    "format-off": " Off",
+    "format-disabled": " Off",
+    "format-no-controller": " Off",
+    "format-on": " Disconnected",
+    "format-connected-battery": " {device_alias}",
+    "max-length": 24
+  },
+  "temperature": {
+    "format": "{icon} {temperatureC}°C",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "critical-threshold": 80,
+    "interval": 5,
+    "tooltip": false
+  },
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 15
+    },
+    "tooltip-format": "Status:\t\t{timeTo}\nCapacity:\t{capacity}%\nDrawing:\t{power}w\nCycles: \t{cycles}\nHealth: \t{health}%",
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-alt": "{icon} {time} @ {power}w",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "interval": 5
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 15
+  },
+  "pulseaudio": {
+    "scroll-step": 0.1,
+    "format": "{icon}",
+    "format-muted": "",
+    "tooltip-format": "{desc}\t{volume}%",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "pavucontrol"
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "",
+      "none": "",
+      "dnd-notification": "",
+      "dnd-none": "",
+      "inhibited-notification": "",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "",
+      "dnd-inhibited-none": ""
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "clock": {
+    "tooltip": false,
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "format": {
+        "today": "<span foreground='#111827' background='#ffe8ac'><b><u>{}</u></b></span>"
+      }
+    },
+    "format-alt": " {:%Y/%m/%d}",
+    "format": " {:%H:%M}"
+  },
+  "name": "waybar",
+  "exclusive": true,
+  "reload_style_on_change": true,
+  "group/performance": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 250,
+      "children-class": "performance-child",
+      "transition-left-to-right": true
+    },
+    "modules": [
+      "temperature",
+      "cpu",
+      "memory"
+    ]
+  },
+  "backlight": {
+    "format": " {percent}%",
+    "tooltip-format": "Brightness: {percent}% — scroll to adjust",
+    "on-scroll-up": "brightnessctl set +1%",
+    "on-scroll-down": "brightnessctl set 1%-"
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "format-en": " US",
+    "format-cz": " CZ",
+    "menu": "on-click",
+    "menu-file": "$HOME/.config/waybar/keyboard-layout-menu.xml",
+    "menu-actions": {
+      "layout-us": "hyprctl switchxkblayout all 0",
+      "layout-cz": "hyprctl switchxkblayout all 1"
+    }
+  },
+  "custom/privacy-dots": {
+    "exec": "python3 ~/.config/waybar/scripts/privacy-dots.py",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "hide-empty-text": true,
+    "tooltip": true
+  },
+  "custom/lain": {
+    "format": " ",
+    "tooltip": false,
+    "on-click": "~/.config/hypr/scripts/wlogout.sh"
+  },
+  "custom/media": {
+    "exec": "python3 ~/.config/waybar/scripts/media-track.py",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "hide-empty-text": true,
+    "max-length": 40,
+    "on-click": "python3 ~/.config/waybar/scripts/media-track.py --action play-pause",
+    "on-click-middle": "python3 ~/.config/waybar/scripts/media-track.py --action previous",
+    "on-click-right": "python3 ~/.config/waybar/scripts/media-track.py --action next",
+    "on-click-backward": "python3 ~/.config/waybar/scripts/media-track.py --action previous",
+    "on-click-forward": "python3 ~/.config/waybar/scripts/media-track.py --action next"
+  }
+}

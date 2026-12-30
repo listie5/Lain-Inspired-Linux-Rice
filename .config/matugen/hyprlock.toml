@@ -1,0 +1,8 @@
+[config.wallpaper]
+command = "hyprctl"
+arguments = ["hyprpaper", "reload"]
+set = false
+
+[templates.hyprlock]
+input_path = '~/.config/matugen/templates/hyprlock-colors.conf'
+output_path = '~/.config/hypr/hyprlock-matugen-colors.conf'

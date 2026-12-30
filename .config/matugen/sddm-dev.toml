@@ -1,0 +1,8 @@
+[config.wallpaper]
+command = "true"
+arguments = []
+set = false
+
+[templates.sddm]
+input_path = '~/.config/matugen/templates/sddm-theme.conf'
+output_path = '~/.local/share/sddm/themes/lain-dev/theme.conf'

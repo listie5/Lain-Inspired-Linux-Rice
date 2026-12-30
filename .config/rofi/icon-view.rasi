@@ -1,0 +1,27 @@
+/* Icon-first layout: six columns, two rows; share the glass and overlay. */
+@import "./theme.rasi"
+
+button-view {
+    content: "▦ Icons";
+}
+listview {
+    columns: 6;
+    lines: 2;
+    spacing: 12px;
+}
+element {
+    orientation: vertical;
+    padding: 44px 14px;
+    spacing: 12px;
+    border-radius: 16px;
+}
+element-icon {
+    size: 112px;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+element-text {
+    font: "JetBrains Mono Nerd Font 13";
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
